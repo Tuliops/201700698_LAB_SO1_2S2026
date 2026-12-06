@@ -25,9 +25,20 @@ kubectl logs -l app=go-d1 -c grpc-client -n default --tail=5
 echo ""
 
 echo "--- 1.4 Arquitectura general, despliegue en Zot ---"
-echo ">>> Catálogo de imágenes en Zot:"
+echo ">>> Demostrando que Zot corre fuera del clúster (en un contenedor Docker):"
+docker ps --filter "name=kind-registry" --format "Contenedor: {{.Names}} | Imagen: {{.Image}} | Estado: {{.Status}}"
+echo ""
+echo ">>> Catálogo de imágenes Docker en Zot:"
 curl -s http://localhost:5001/v2/_catalog
 echo ""
+echo ""
+echo ">>> OCI Artifact (archivo de entrada):"
+echo "    - Repositorio: entrada"
+echo "    - Tags disponibles:"
+curl -s http://localhost:5001/v2/entrada/tags/list
+echo ""
+echo ">>> Para demostrar que el OCI Artifact es descargable:"
+echo "    oras pull --plain-http localhost:5001/entrada:v1"
 echo ""
 
 echo "--- 1.5 Message broker y consumidor RabbitMQ ---"
@@ -48,9 +59,7 @@ echo ">>> Simulando amenaza: cat /etc/shadow en pod de Rust..."
 POD_RUST=$(kubectl get pods -l app=rust-api -n default -o jsonpath='{.items[0].metadata.name}')
 kubectl exec -it $POD_RUST -n default -- cat /etc/shadow > /dev/null 2>&1
 echo ">>> Buscando alerta en Falco..."
-kubectl logs -n falco -l app.kubernetes.io/name=falco --tail=5 | grep -i "shadow" || echo "⚠️ Espera 5 segundos y revisa de nuevo."
+kubectl logs -n falco -l app.kubernetes.io/name=falco --tail=5 | grep -i "shadow" || echo " Espera 5 segundos y revisa de nuevo."
 echo ""
 
-echo "=================================================="
 echo "   FIN DE LA VERIFICACIÓN"
-echo "=================================================="

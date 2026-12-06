@@ -138,7 +138,7 @@ func main() {
 
 			// Mostrar el reporte consumido con éxito
 			fmt.Println("--------------------------------------------------")
-			fmt.Printf("[Consumer] ¡Reporte extraído de la cola!\n")
+			fmt.Printf("	[Consumer] ¡Reporte extraído de la cola!\n")
 			fmt.Printf("   País: %s \n", countryName)
 			fmt.Printf("   Aviones en aire: %d\n", report.WarplanesInAir)
 			fmt.Printf("   Barcos en agua: %d\n", report.WarshipsInWater)
